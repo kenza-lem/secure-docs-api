@@ -355,6 +355,11 @@ Chaque test se joue deux fois, avec les comptes de démonstration : avant correc
 | V-20 | Appel anonyme à `/v3/api-docs` | 401 ou 404 hors du profil de développement |
 | V-21 | Passer un ADMIN en USER en base, puis réutiliser son jeton | Droits ADMIN refusés |
 | V-22 | Lire les droits du compte de base utilisé par l'API | Pas superutilisateur, droits limités aux deux tables |
+| V-23 | Titre vide, titre de plus de 200 caractères, `id` non numérique | 400 dans les trois cas, sans détail interne |
+| V-24 | Inscription avec un mot de passe trop court, puis très courant ; lecture du format stocké | Refus dans les deux cas ; seul un hachage est stocké |
+
+V-23 et V-24 complètent la modélisation pour couvrir les parties 5.3 et 5.4 de l'énoncé. Ils ne sont
+rattachés à aucune menace T-xx. Exigences ASVS : V2.2.1 pour V-23 ; V6.2.1, V6.2.4 et V11.4.2 pour V-24.
 
 ### Traçabilité
 
@@ -394,12 +399,15 @@ Résumés en français du texte officiel, lu le 29 décembre 2026 :
 | Exigence | Niveau | Résumé |
 |---|---|---|
 | V1.2.4 | 1 | Protéger les requêtes de base de données contre l'injection, par exemple avec des paramètres |
+| V2.2.1 | 1 | Valider les entrées selon la structure et les limites attendues |
 | V2.4.1 | 2 | Limiter les appels automatisés excessifs |
 | V3.2.2 | 1 | Afficher le texte avec des fonctions sûres, sans l'interpréter comme du HTML |
 | V3.4.2 | 1 | Origine CORS fixe ou vérifiée dans une liste de confiance |
 | V3.4.3 | 2 | Envoyer une politique CSP |
 | V3.4.4 | 2 | Envoyer `X-Content-Type-Options: nosniff` |
 | V3.4.6 | 2 | Interdire par défaut l'inclusion en cadre avec `frame-ancestors` |
+| V6.2.1 | 1 | Exiger au moins 8 caractères pour un mot de passe |
+| V6.2.4 | 1 | Refuser les mots de passe les plus courants |
 | V6.3.1 | 1 | Empêcher la force brute et le bourrage d'identifiants |
 | V6.3.2 | 1 | Aucun compte par défaut actif |
 | V6.3.8 | 3 | Ne pas laisser deviner quels comptes existent, y compris à l'inscription |
@@ -409,6 +417,7 @@ Résumés en français du texte officiel, lu le 29 décembre 2026 :
 | V8.2.2 | 1 | Réserver chaque donnée aux personnes autorisées (IDOR, BOLA) |
 | V8.3.2 | 3 | Appliquer immédiatement un changement de droits |
 | V9.2.1 | 1 | Refuser un jeton hors de sa période de validité |
+| V11.4.2 | 2 | Stocker les mots de passe avec une fonction de hachage adaptée et coûteuse |
 | V12.2.1 | 1 | Utiliser TLS entre le client et les services exposés à l'extérieur |
 | V13.2.2 | 2 | Donner aux comptes techniques les droits minimaux |
 | V13.2.3 | 2 | Ne pas utiliser d'identifiants par défaut entre services |
@@ -453,3 +462,4 @@ Ces risques devraient rester après les corrections. Leur score sera fixé aprè
 | Version | Date | Changement |
 |---|---|---|
 | 1.0 | 29 décembre 2026 | Première modélisation, sur la v1 vulnérable |
+| 1.1 | 29 décembre 2026 | Ajout des tests V-23 et V-24 et de leurs exigences ASVS |

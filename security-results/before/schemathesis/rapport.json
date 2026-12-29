@@ -1,0 +1,253 @@
+{
+  "schemathesis_version": "4.36.5",
+  "command": "st run /docs/openapi.json --url http://host.docker.internal:8082 -H Authorization: [Filtered] --max-examples 30 --seed 42 --continue-on-failure --generation-database none --request-timeout 10 --no-color --report junit,json --report-dir /report",
+  "seed": 42,
+  "started_at": "2026-12-29T20:53:37.673379+00:00",
+  "running_time": 53.59331775700048,
+  "stop_reason": "completed",
+  "complete": true,
+  "exit_code": 1,
+  "operations": {
+    "total": 8,
+    "selected": 8,
+    "tested": 8,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+  },
+  "phases": {
+    "examples": {
+      "status": "skip",
+      "skip_reason": null
+    },
+    "coverage": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "fuzzing": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "stateful": {
+      "status": "failure",
+      "skip_reason": null
+    }
+  },
+  "test_cases": {
+    "generated": 717,
+    "with_failures": 35,
+    "unique_failures": 39,
+    "without_checks": 0,
+    "errored": 0
+  },
+  "failures": [
+    {
+      "type": "ServerError",
+      "code": "ST101",
+      "title": "Server error",
+      "severity": "critical",
+      "count": 2,
+      "operations": [
+        "GET /api/resources",
+        "POST /api/auth/login"
+      ]
+    },
+    {
+      "type": "ContentTypeServerError",
+      "code": "ST102",
+      "title": "Server error on undeclared request Content-Type",
+      "severity": "critical",
+      "count": 8,
+      "operations": [
+        "DELETE /api/resources/{id}",
+        "GET /api/admin/users",
+        "GET /api/resources",
+        "GET /api/resources/{id}",
+        "POST /api/auth/login",
+        "POST /api/auth/register",
+        "POST /api/resources",
+        "PUT /api/resources/{id}"
+      ]
+    },
+    {
+      "type": "RejectedPositiveData",
+      "code": "ST202",
+      "title": "Schema-valid request rejected",
+      "severity": "medium",
+      "count": 2,
+      "operations": [
+        "POST /api/resources",
+        "PUT /api/resources/{id}"
+      ]
+    },
+    {
+      "type": "AcceptedNegativeData",
+      "code": "ST201",
+      "title": "Schema-violating request accepted",
+      "severity": "medium",
+      "count": 2,
+      "operations": [
+        "PUT /api/resources/{id}",
+        "Stateful tests"
+      ]
+    },
+    {
+      "type": "UndefinedStatusCode",
+      "code": "ST103",
+      "title": "Undocumented status code",
+      "severity": "medium",
+      "count": 20,
+      "operations": [
+        "DELETE /api/resources/{id}",
+        "GET /api/admin/users",
+        "GET /api/resources",
+        "GET /api/resources/{id}",
+        "POST /api/auth/login",
+        "POST /api/auth/register",
+        "POST /api/resources",
+        "PUT /api/resources/{id}"
+      ]
+    },
+    {
+      "type": "UnsupportedMethodResponse",
+      "code": "ST204",
+      "title": "Wrong response to undeclared method",
+      "severity": "medium",
+      "count": 5,
+      "operations": [
+        "QUERY /api/admin/users",
+        "QUERY /api/auth/login",
+        "QUERY /api/auth/register",
+        "QUERY /api/resources",
+        "QUERY /api/resources/{id}"
+      ]
+    }
+  ],
+  "errors": [],
+  "baseline": null,
+  "filtered": 0,
+  "warnings": {
+    "missing_auth": [
+      "POST /api/auth/login"
+    ],
+    "base_url_mismatch": [],
+    "missing_test_data": [],
+    "validation_mismatch": [],
+    "missing_deserializer": [],
+    "unused_openapi_auth": [],
+    "unsupported_regex": [],
+    "method_not_allowed": [],
+    "constants_extraction": [],
+    "unmatched_filter": [],
+    "unresolvable_reference": [],
+    "unsupported_field": [],
+    "low_valid_rate": [],
+    "rate_limited": [],
+    "not_served": [],
+    "dictionary_mismatch": []
+  },
+  "valid_rates": {
+    "POST /api/auth/register": {
+      "coverage": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 3,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 8,
+        "unreachable": 0,
+        "conflicts": 11,
+        "rejected": 0
+      }
+    },
+    "POST /api/resources": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 5
+      },
+      "fuzzing": {
+        "accepted": 16,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/admin/users": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/resources": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 18,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /api/resources/{id}": {
+      "coverage": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 7
+      },
+      "fuzzing": {
+        "accepted": 19,
+        "unreachable": 7,
+        "conflicts": 0,
+        "rejected": 1
+      }
+    },
+    "GET /api/resources/{id}": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 4,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 13,
+        "unreachable": 12,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /api/resources/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 4,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 10,
+        "unreachable": 17,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    }
+  },
+  "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+  }
+}
