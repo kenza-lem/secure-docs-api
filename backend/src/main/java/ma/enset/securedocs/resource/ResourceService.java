@@ -1,6 +1,5 @@
 package ma.enset.securedocs.resource;
 
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import ma.enset.securedocs.user.User;
 import ma.enset.securedocs.user.UserRepository;
@@ -16,12 +15,10 @@ public class ResourceService {
 
     private final ResourceRepository resources;
     private final UserRepository users;
-    private final EntityManager entityManager;
 
-    public ResourceService(ResourceRepository resources, UserRepository users, EntityManager entityManager) {
+    public ResourceService(ResourceRepository resources, UserRepository users) {
         this.resources = resources;
         this.users = users;
-        this.entityManager = entityManager;
     }
 
     /** A USER lists their own documents, an ADMIN lists all of them. */
@@ -33,14 +30,9 @@ public class ResourceService {
     }
 
     /** Searches the title and content of the caller's own documents. */
-    @SuppressWarnings("unchecked")
     public List<ResourceResponse> search(Long userId, String text) {
-        // VULN-03 (v1): user input is concatenated into the SQL query
-        String sql = "SELECT id, title, content, owner_id, created_at, updated_at FROM resources"
-                + " WHERE owner_id = " + userId
-                + " AND (title ILIKE '%" + text + "%' OR content ILIKE '%" + text + "%')";
-        List<Resource> found = entityManager.createNativeQuery(sql, Resource.class).getResultList();
-        return found.stream().map(ResourceResponse::from).toList();
+        // V2 (V-04): the search text is passed as a bound parameter (see ResourceRepository).
+        return resources.search(userId, text).stream().map(ResourceResponse::from).toList();
     }
 
     public ResourceResponse get(Long id, Long userId, boolean admin) {

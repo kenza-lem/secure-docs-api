@@ -1,5 +1,6 @@
 package ma.enset.securedocs;
 
+import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -66,7 +67,27 @@ class SecurityFixTests {
         mvc.perform(get("/api/admin/users").header("Authorization", admin)).andExpect(status().isOk());
     }
 
+    // V-04 : la recherche n'est plus injectable (requete parametree).
+    @Test
+    void searchIsNotSqlInjectable() throws Exception {
+        String alice = register("alice-sqli@test.example");
+        create(alice, "Rapport annuel");
+
+        // Une apostrophe ne casse plus la requete : 200, pas de 500.
+        mvc.perform(get("/api/resources").param("q", "l'ete").header("Authorization", alice))
+                .andExpect(status().isOk());
+        // Un payload d'injection est traite comme du texte : 200, aucun resultat qui n'est pas a moi.
+        mvc.perform(get("/api/resources").param("q", "' OR '1'='1").header("Authorization", alice))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
     // ---- helpers ----
+
+    private void create(String token, String title) throws Exception {
+        mvc.perform(json(post("/api/resources"), document(title, "Contenu fictif")).header("Authorization", token))
+                .andExpect(status().isCreated());
+    }
 
     private String register(String email) throws Exception {
         mvc.perform(json(post("/api/auth/register"), credentials(email, PASSWORD)))
