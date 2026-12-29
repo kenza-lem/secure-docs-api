@@ -1,0 +1,728 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from /docs/openapi.json (in 4.03s)
+
+     Base URL:         http://host.docker.internal:8082
+     Specification:    Open API 3.1.0
+     Operations:       8 selected / 8 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+
+ ⏭   Examples (in 0.02s)
+
+     ⏭  8 skipped
+
+ ❌  Coverage (in 23.26s)
+
+     ❌ 8 failed
+
+ ❌  Fuzzing (in 11.94s)
+
+     ✅ 1 passed  ❌ 7 failed
+
+ ❌  Stateful (in 17.75s)
+
+     Scenarios:    59
+     API Links:    10 covered / 10 selected / 10 total (10 inferred)
+
+     ✅ 51 passed  ❌ 8 failed
+
+=================================== FAILURES ===================================
+__________________________ DELETE /api/resources/{id} __________________________
+1. Test Case ID: LQVQHH
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X DELETE http://host.docker.internal:8082/api/resources/14
+
+    st replay LQVQHH
+
+2. Test Case ID: iijwL5
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 204
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:54:01.143Z","status":400,"error":"Bad Request","exception":"org.springframework.web.method.annotation.MethodArgumentTypeMismatchException","trace":"org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"9223372036854775808\"\r\n\tat org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecess // Output truncated...`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/9223372036854775808
+
+    st replay iijwL5
+
+3. Test Case ID: r6slNE
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 204
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T20:54:01.300Z","status":404,"error":"Not Found","exception":"org.springframework.web.server.ResponseStatusException","trace":"org.springframework.web.server.ResponseStatusException: 404 NOT_FOUND \"Resource not found\"\r\n\tat ma.enset.securedocs.resource.ResourceService.lambda$find$1(ResourceService.java:69)\r\n\tat java.base/java.util.Optional.orElseThrow(Optional.java:403)\r\n\tat ma.enset.securedocs.resource.ResourceService.find(ResourceService.java:69)\r\n\tat ma.enset.securedo // Output truncated...`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/9223372036854775806
+
+    st replay r6slNE
+
+4. Test Case ID: KGlY1D
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:54:01.437Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://host.docker.internal:8082/api/resources/14
+
+    st replay KGlY1D
+
+_____________________________ GET /api/admin/users _____________________________
+1. Test Case ID: 7GnVJT
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET http://host.docker.internal:8082/api/admin/users
+
+    st replay 7GnVJT
+
+2. Test Case ID: VFQqyB
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:53:55.589Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://host.docker.internal:8082/api/admin/users
+
+    st replay VFQqyB
+
+______________________________ GET /api/resources ______________________________
+1. Test Case ID: HfXsbn
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET 'http://host.docker.internal:8082/api/resources?q='
+
+    st replay HfXsbn
+
+2. Test Case ID: oZjYho
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:53:56.650Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' 'http://host.docker.internal:8082/api/resources?q='
+
+    st replay oZjYho
+
+3. Test Case ID: mLmlUu
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:54:09.129Z","status":400,"error":"Bad Request","exception":"org.apache.tomcat.util.http.InvalidParameterException","trace":"org.apache.tomcat.util.http.InvalidParameterException: Invalid chunk starting at byte [0] and ending at byte [6] with a value of [=false] ignored\r\n\tat org.apache.tomcat.util.http.Parameters.processParameters(Parameters.java:378)\r\n\tat org.apache.tomcat.util.http.Parameters.processParameters(Parameters.java:468)\r\n\tat org.apache.tomcat.util.http.Parame // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://host.docker.internal:8082/api/resources?=false'
+
+    st replay mLmlUu
+
+4. Test Case ID: ofg38D
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:54:09.396Z","status":500,"error":"Internal Server Error","exception":"org.hibernate.exception.SQLGrammarException","trace":"org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [ERROR: syntax error at or near \"w\"\n  Position : 133] [SELECT id, title, content, owner_id, created_at, updated_at FROM resources WHERE owner_id = 1 AND (title ILIKE '%,\u001E򃙽򹘴©򌛰󔤀÷Ö\u0017jy󼅳t󴍡'w%' OR content ILIKE '%,\u001E򃙽򹘴©򌛰󔤀÷Ö\u0017jy󼅳t󴍡'w%')]\r\n\tat org.hibernate.except // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://host.docker.internal:8082/api/resources?q=%2C%1E%F2%83%99%BD%F2%B9%98%B4%C2%A9%7F%C2%9B%F2%8C%9B%B0%F3%94%A4%80%C3%B7%C2%89%C3%96%17jy%F3%BC%85%B3t%F3%B4%8D%A1%27w'
+
+    st replay ofg38D
+
+___________________________ GET /api/resources/{id} ____________________________
+1. Test Case ID: mbPLWo
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T20:54:00.518Z","status":404,"error":"Not Found","exception":"org.springframework.web.server.ResponseStatusException","trace":"org.springframework.web.server.ResponseStatusException: 404 NOT_FOUND \"Resource not found\"\r\n\tat ma.enset.securedocs.resource.ResourceService.lambda$find$1(ResourceService.java:69)\r\n\tat java.base/java.util.Optional.orElseThrow(Optional.java:403)\r\n\tat ma.enset.securedocs.resource.ResourceService.find(ResourceService.java:69)\r\n\tat ma.enset.securedo // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/-9223372036854775808
+
+    st replay mbPLWo
+
+2. Test Case ID: jF6JZN
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET http://host.docker.internal:8082/api/resources/-9223372036854775808
+
+    st replay jF6JZN
+
+3. Test Case ID: Sip0RL
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:54:00.559Z","status":400,"error":"Bad Request","exception":"org.springframework.web.method.annotation.MethodArgumentTypeMismatchException","trace":"org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"9223372036854775808\"\r\n\tat org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecess // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/9223372036854775808
+
+    st replay Sip0RL
+
+4. Test Case ID: JhlUBW
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:54:01.021Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://host.docker.internal:8082/api/resources/-9223372036854775808
+
+    st replay JhlUBW
+
+_____________________________ POST /api/auth/login _____________________________
+1. Test Case ID: WGlGpP
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"timestamp":"2026-12-29T20:53:46.895Z","status":401,"error":"Unauthorized","exception":"org.springframework.web.server.ResponseStatusException","trace":"org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED \"Invalid email or password\"\r\n\tat ma.enset.securedocs.auth.AuthController.lambda$login$1(AuthController.java:51)\r\n\tat java.base/java.util.Optional.orElseThrow(Optional.java:403)\r\n\tat ma.enset.securedocs.auth.AuthController.login(AuthController.java:51)\r\n\tat java.base/jdk. // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay WGlGpP
+
+2. Test Case ID: jNRqBN
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:47.100Z","status":400,"error":"Bad Request","exception":"org.springframework.http.converter.HttpMessageNotReadableException","trace":"org.springframework.http.converter.HttpMessageNotReadableException: Required request body is missing: public ma.enset.securedocs.auth.LoginResponse ma.enset.securedocs.auth.AuthController.login(ma.enset.securedocs.auth.LoginRequest)\r\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMessageCo // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/auth/login
+
+    st replay jNRqBN
+
+3. Test Case ID: Ev26sS
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:53:48.709Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data' -H 'Authorization: [Filtered]' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay Ev26sS
+
+4. Test Case ID: ypSYZk
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:54:03.667Z","status":500,"error":"Internal Server Error","exception":"org.springframework.dao.DataIntegrityViolationException","trace":"org.springframework.dao.DataIntegrityViolationException: JDBC exception executing SQL [ERROR: invalid byte sequence for encoding \"UTF8\": 0x00\n  Où : unnamed portal parameter $1] [select u1_0.id,u1_0.email,u1_0.password_hash,u1_0.role from app_users u1_0 where u1_0.email=?]; SQL [select u1_0.id,u1_0.email,u1_0.password_hash,u1_0.role from app_u // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00cb": [], "i\u00a4": {"\u00b7\ud856\ude4b\ud843\udf74\udb75\udc34": "\u0084Y\u00af\u008b"}, "\udb84\uddbe": {}, "\u0088\u009b": [false, true], "\u00b6": [{"\u0095": ["\ud8ae\ude51\ud8bb\udddf", null]}, [-15839744, null], true], "email": "D\u001c$\u0088\u0000\ud9ec\udd3a\udbb4\udfb7W\udb1c\udf76\ud989\udea7\u008d\u00a6\u0001\u00df\udac0\uddf7\u0011\bT\ud908\ude2aM\u008aO{\u00e1", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay ypSYZk
+
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: T1bCLO
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:50.501Z","status":400,"error":"Bad Request","exception":"org.springframework.http.converter.HttpMessageNotReadableException","trace":"org.springframework.http.converter.HttpMessageNotReadableException: Required request body is missing: public ma.enset.securedocs.user.UserResponse ma.enset.securedocs.auth.AuthController.register(ma.enset.securedocs.auth.RegisterRequest)\r\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMess // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/auth/register
+
+    st replay T1bCLO
+
+2. Test Case ID: 0L15Cs
+
+- ST103 Undocumented status code
+
+    Received: 409
+    Documented: 201
+
+[409] Conflict:
+
+    `{"timestamp":"2026-12-29T20:53:52.724Z","status":409,"error":"Conflict","exception":"org.springframework.web.server.ResponseStatusException","trace":"org.springframework.web.server.ResponseStatusException: 409 CONFLICT \"Email already registered\"\r\n\tat ma.enset.securedocs.auth.AuthController.register(AuthController.java:39)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\ta // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/register
+
+    st replay 0L15Cs
+
+3. Test Case ID: ig6ZPT
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:53:53.554Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data' -H 'Authorization: [Filtered]' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/register
+
+    st replay ig6ZPT
+
+_____________________________ POST /api/resources ______________________________
+1. Test Case ID: FRevtT
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:53.758Z","status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","trace":"org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public ma.enset.securedocs.resource.ResourceResponse ma.enset.securedocs.resource.ResourceController.create(org.springframework.security.oauth2.jwt.Jwt,ma.enset.securedocs.resource.ResourceRequest) with 2 errors: [Field error in object 'resourceRequest' // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8082/api/resources
+
+    st replay FRevtT
+
+2. Test Case ID: tkC7r7
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8082/api/resources
+
+    st replay tkC7r7
+
+3. Test Case ID: AQHB7C
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:53:54.942Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' -d '{"title": "", "content": ""}' http://host.docker.internal:8082/api/resources
+
+    st replay AQHB7C
+
+___________________________ PUT /api/resources/{id} ____________________________
+1. Test Case ID: g5q4HK
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:57.160Z","status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","trace":"org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public ma.enset.securedocs.resource.ResourceResponse ma.enset.securedocs.resource.ResourceController.update(java.lang.Long,ma.enset.securedocs.resource.ResourceRequest): [Field error in object 'resourceRequest' on field 'content': rejected value []; cod // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8082/api/resources/2
+
+    st replay g5q4HK
+
+2. Test Case ID: GbruAz
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8082/api/resources/2
+
+    st replay GbruAz
+
+3. Test Case ID: o0fa20
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - content: Incorrect type
+
+[200] OK:
+
+    `{"id":2,"title":"Notes personnelles","content":"false","owner":"alice@example.test","createdAt":"2026-12-29T14:58:58.423966Z","updatedAt":"2026-12-29T20:53:58.625093800Z"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": false}' http://host.docker.internal:8082/api/resources/2
+
+    st replay o0fa20
+
+4. Test Case ID: dBQe6W
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T20:54:00.353Z","status":500,"error":"Internal Server Error","exception":"org.springframework.web.multipart.MultipartException","trace":"org.springframework.web.multipart.MultipartException: Failed to parse multipart servlet request\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.handleParseFailure(StandardMultipartHttpServletRequest.java:122)\r\n\tat org.springframework.web.multipart.support.StandardMultipartHttpServletRequest.parseRequest(Stand // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8082/api/resources/2
+
+    st replay dBQe6W
+
+5. Test Case ID: QSwHrk
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T20:54:10.282Z","status":404,"error":"Not Found","exception":"org.springframework.web.server.ResponseStatusException","trace":"org.springframework.web.server.ResponseStatusException: 404 NOT_FOUND \"Resource not found\"\r\n\tat ma.enset.securedocs.resource.ResourceService.lambda$find$1(ResourceService.java:69)\r\n\tat java.base/java.util.Optional.orElseThrow(Optional.java:403)\r\n\tat ma.enset.securedocs.resource.ResourceService.find(ResourceService.java:69)\r\n\tat ma.enset.securedo // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "Document fictif d'"'"'Alice : code du casier 0000.", "title": "Notes personnelles"}' http://host.docker.internal:8082/api/resources/1
+
+    st replay QSwHrk
+
+____________________________ QUERY /api/admin/users ____________________________
+1. Test Case ID: LcX3U7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:55.192Z","status":400,"error":"Bad Request","message":"No message available","path":"/api/admin/users"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/admin/users
+
+    st replay LcX3U7
+
+____________________________ QUERY /api/auth/login _____________________________
+1. Test Case ID: 9Cp1AY
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:47.188Z","status":400,"error":"Bad Request","message":"No message available","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay 9Cp1AY
+
+___________________________ QUERY /api/auth/register ___________________________
+1. Test Case ID: oivPkS
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:50.559Z","status":400,"error":"Bad Request","message":"No message available","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/register
+
+    st replay oivPkS
+
+_____________________________ QUERY /api/resources _____________________________
+1. Test Case ID: PU3Hz7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:53.846Z","status":400,"error":"Bad Request","message":"No message available","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8082/api/resources
+
+    st replay PU3Hz7
+
+__________________________ QUERY /api/resources/{id} ___________________________
+1. Test Case ID: MNA4cQ
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T20:53:57.271Z","status":400,"error":"Bad Request","message":"No message available","path":"/api/resources/2"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8082/api/resources/2
+
+    st replay MNA4cQ
+
+________________________________ Stateful tests ________________________________
+1. Test Case ID: gj24Db
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/content (was string, became boolean)
+      - violates `type` at /properties/title (was string, became number)
+
+[201] Created:
+
+    `{"id":49,"title":"-0.3333333333333333","content":"false","owner":"alice@example.test","createdAt":"2026-12-29T20:54:19.605493200Z","updatedAt":"2026-12-29T20:54:19.605493200Z"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00eb": "", "\u00d7o3\u00a6\u0088q\u00aa\u0000\u00b7\udb3d\ude5c\u00e6": {"": {"\ud8fe\udfd7\u00dd": null}}, "\udbd3\udd4f:\u009f\u00a0\u008b\ud961\ude65_": {"\ud9c4\ude77\u000f<\u00c8\u00d0&\u00c3\u0003\u001eg": {"": "\udbdc\udfe4", "\u00e9": -1775660949, "\u00da_": null}, "\u00ca": {"\u0004\udb05\udc73\u00d1\u009eZ\uda5a\udc0e\u00a1\u0018\u00f0\u96d4\ud867\udeb0#~\u0013\u00a0!": [], "\u00ed\u00f4\u00ef'"'"'\u001f\u00fb": "\u00f1\u00f0\udaf7\udd93I\ud821\udd66\u00ff\u0092\u00fd\ud9df\ude15W", "\u001b'"'"'\u00b3\u00de\udabc\uded7\u00e7\u008b\u001dB\udb2b\ude66W\u00d9\ud849\udec9\u0002\udb18\ude17\u00d1\u007f": null}}, "\ud8b7\udd4a\u00b5N": [], "\u00a7\u0005&\u0006iRo": {"\u00e0\udb09\udeec\u0013\u000e\u008a": -1.7537052368862394e-262, "nil": true, "\ud814\udda4\u6395?0,": null}, "title": -0.3333333333333333, "content": false}' http://host.docker.internal:8082/api/resources
+
+    st replay gj24Db
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned only 401/403 responses
+
+401 Unauthorized (1 operation):
+  - POST /api/auth/login
+
+💡 Ensure valid authentication credentials are set via `--auth` or `-H`
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 8/8
+  Tested: 8
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST101 Server error: 2
+  ❌ ST102 Server error on undeclared request Content-Type: 8
+  ❌ ST202 Schema-valid request rejected: 2
+  ❌ ST201 Schema-violating request accepted: 2
+  ❌ ST103 Undocumented status code: 20
+  ❌ ST204 Wrong response to undeclared method: 5
+
+For more information, run `st explain <code>` for ST101, ST102, ST103, ST201, ST202, ST204.
+
+Warnings:
+  ⚠️ Authentication failed: 1 operation returned only 401/403 responses
+
+_______________________________ Schema Coverage ________________________________
+
+Operations           8/8   100.0%
+Parameters           8/8   100.0%
+Keywords            42/42  100.0%
+Responses            7/8    87.5%
+Response Keywords   62/73   84.9%
+
+HTML report         ./schema-coverage.html
+
+Test cases:
+  717 generated, 35 found 39 unique failures
+
+Reports:
+  - JUnit: /report/junit-20261229T205331Z.xml
+  - JSON: /report/json-20261229T205331Z.json
+
+Seed: 42
+
+======================= 39 failures, 1 warning in 53.59s =======================

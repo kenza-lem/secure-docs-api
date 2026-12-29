@@ -1,0 +1,27 @@
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                                                                           
+    backend/src/main/java/ma/enset/securedocs/resource/ResourceService.java
+   ❯❯❱ java.lang.security.audit.formatted-sql-string.formatted-sql-string
+          ❰❰ Blocking ❱❱
+          Detected a formatted string in a SQL statement. This could lead to SQL injection if variables in the
+          SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement)    
+          instead. You can obtain a PreparedStatement using 'connection.prepareStatement'.                    
+          Details: https://sg.run/OPXp                                                                        
+                                                                                                              
+           42┆ List<Resource> found = entityManager.createNativeQuery(sql,
+               Resource.class).getResultList();                           
+                                              
+    backend/src/main/resources/application.yml
+    ❯❱ java.spring.security.audit.spring-actuator-fully-enabled-yaml.spring-actuator-fully-enabled-yaml
+          ❰❰ Blocking ❱❱
+          Spring Boot Actuator is fully enabled. This exposes sensitive endpoints such as /actuator/env,      
+          /actuator/logfile, /actuator/heapdump and others. Unless you have Spring Security enabled or another
+          means to protect these endpoints, this functionality is available without authentication, causing a 
+          severe security risk.                                                                               
+          Details: https://sg.run/1Bzw                                                                        
+                                                                                                              
+           26┆ include: "*"
