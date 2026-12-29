@@ -43,8 +43,8 @@ public class ResourceService {
         return found.stream().map(ResourceResponse::from).toList();
     }
 
-    public ResourceResponse get(Long id) {
-        return ResourceResponse.from(find(id));
+    public ResourceResponse get(Long id, Long userId, boolean admin) {
+        return ResourceResponse.from(find(id, userId, admin));
     }
 
     public ResourceResponse create(Long userId, ResourceRequest request) {
@@ -53,19 +53,24 @@ public class ResourceService {
         return ResourceResponse.from(resources.save(new Resource(request.title(), request.content(), owner)));
     }
 
-    public ResourceResponse update(Long id, ResourceRequest request) {
-        Resource resource = find(id);
+    public ResourceResponse update(Long id, Long userId, boolean admin, ResourceRequest request) {
+        Resource resource = find(id, userId, admin);
         resource.update(request.title(), request.content());
         return ResourceResponse.from(resource);
     }
 
-    public void delete(Long id) {
-        resources.delete(find(id));
+    public void delete(Long id, Long userId, boolean admin) {
+        resources.delete(find(id, userId, admin));
     }
 
-    // VULN-01 (v1): the owner is never checked, any user can reach any document by its id
-    private Resource find(Long id) {
-        return resources.findById(id)
+    // V2 (V-01, V-02): only the owner, or an ADMIN, can reach a document; otherwise 404.
+    private Resource find(Long id, Long userId, boolean admin) {
+        Resource resource = resources.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not found"));
+        if (!admin && !resource.getOwner().getId().equals(userId)) {
+            // Same 404 as a missing document: we do not reveal that the id exists.
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not found");
+        }
+        return resource;
     }
 }
