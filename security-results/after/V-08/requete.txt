@@ -1,0 +1,1 @@
+GET /actuator/health (preuve que l'API demo tourne)

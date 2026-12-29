@@ -1,0 +1,4 @@
+PUT  -> HTTP 404
+{"timestamp":"2026-12-29T23:14:56.934Z","status":404,"error":"Not Found","path":"/api/resources/3"}
+DELETE -> HTTP 404
+{"timestamp":"2026-12-29T23:14:57.236Z","status":404,"error":"Not Found","path":"/api/resources/3"}

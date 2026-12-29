@@ -1,0 +1,4 @@
+L'API tourne avec le profil 'demo' (SPRING_PROFILES_ACTIVE=demo).
+Les comptes alice/bob/admin existent et leurs mots de passe viennent des variables
+DEMO_*_PASSWORD (voir application-demo.yml). Sans le profil demo, le bean DemoData
+n'est pas charge : verifie par le test V08DemoProfileTest (aucun compte de demo).

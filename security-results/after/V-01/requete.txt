@@ -1,0 +1,2 @@
+GET /api/resources/3  (alice tente de lire le document de bob)
+Authorization: Bearer [JWT-MASQUE]

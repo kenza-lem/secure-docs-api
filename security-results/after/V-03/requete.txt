@@ -1,0 +1,3 @@
+GET /api/admin/users  (jeton USER alice)
+GET /api/admin/users  (jeton ADMIN)
+Authorization: Bearer [JWT-MASQUE]

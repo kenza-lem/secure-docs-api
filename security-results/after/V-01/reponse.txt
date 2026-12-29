@@ -1,0 +1,5 @@
+HTTP 404
+--- en-tetes (extrait) ---
+HTTP/1.1 404 
+--- corps ---
+{"timestamp":"2026-12-29T23:14:56.499Z","status":404,"error":"Not Found","path":"/api/resources/3"}

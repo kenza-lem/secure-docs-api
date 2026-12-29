@@ -1,0 +1,6 @@
+PUT /api/resources/3  (alice tente de modifier le document de bob)
+Authorization: Bearer [JWT-MASQUE]
+body: {"title":"pirate","content":"pirate"}
+
+DELETE /api/resources/3  (alice tente de supprimer le document de bob)
+Authorization: Bearer [JWT-MASQUE]

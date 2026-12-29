@@ -1,0 +1,2 @@
+HTTP 400
+{"timestamp":"2026-12-29T23:15:06.301Z","status":400,"error":"Bad Request","path":"/api/auth/register"}
