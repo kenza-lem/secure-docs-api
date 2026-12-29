@@ -56,6 +56,16 @@ class SecurityFixTests {
                 .andExpect(jsonPath("$.title", is("Doc d'Alice")));
     }
 
+    // V-03 : seules les personnes ADMIN peuvent lister les comptes.
+    @Test
+    void onlyAdminCanListUsers() throws Exception {
+        String user = register("user-admincheck@test.example");
+        mvc.perform(get("/api/admin/users").header("Authorization", user)).andExpect(status().isForbidden());
+
+        String admin = login("admin@example.test", "admin-demo-123");
+        mvc.perform(get("/api/admin/users").header("Authorization", admin)).andExpect(status().isOk());
+    }
+
     // ---- helpers ----
 
     private String register(String email) throws Exception {
