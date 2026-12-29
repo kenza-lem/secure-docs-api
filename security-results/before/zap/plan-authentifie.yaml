@@ -1,0 +1,44 @@
+---
+# Plan OWASP ZAP - SecureDocs v1 - passage AUTHENTIFIE (jeton USER de demo)
+# Le jeton n'est PAS dans ce fichier. Il est injecte au lancement via la regle
+# "replacer" de ZAP, qui lit la variable d'environnement ZAP_AUTH_HEADER_VALUE
+# (en-tete Authorization ajoute a toutes les requetes). Cibles : localhost uniquement.
+env:
+  contexts:
+    - name: api
+      urls:
+        - "http://localhost:8082"
+      includePaths:
+        - "http://localhost:8082.*"
+      excludePaths:
+        - "http://localhost:8082/actuator/shutdown.*"
+        - "http://localhost:8082/actuator/heapdump.*"
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: openapi
+    parameters:
+      apiUrl: "http://localhost:8082/v3/api-docs"
+      targetUrl: "http://localhost:8082"
+      context: api
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: api
+      maxRuleDurationInMins: 1
+      maxScanDurationInMins: 10
+      threadPerHost: 2
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "C:/Users/Ibtissam/Desktop/projet-bousselham-pentest/secure-docs-api/security-results/before/zap"
+      reportFile: "rapport-authentifie"
+      reportTitle: "SecureDocs v1 - ZAP - passage authentifie (USER)"
