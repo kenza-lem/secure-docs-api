@@ -204,6 +204,16 @@ class SecurityFixTests {
         mvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
     }
 
+    // V-13 : les reponses d'erreur ne contiennent ni pile d'appels ni nom de classe.
+    @Test
+    void errorResponsesHaveNoStackTrace() throws Exception {
+        String token = register("err13-fix@test.example");
+        mvc.perform(get("/api/resources/999999").header("Authorization", token))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.trace").doesNotExist())
+                .andExpect(jsonPath("$.exception").doesNotExist());
+    }
+
     // ---- helpers ----
 
     private void create(String token, String title) throws Exception {

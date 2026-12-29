@@ -17,6 +17,12 @@ server:
   # Local only: the application is meant to be attacked, never exposed
   address: 127.0.0.1
   port: 8082
+  # V2 (V-13): generic error responses, no stack trace, class name or SQL
+  error:
+    include-message: never
+    include-exception: false
+    include-stacktrace: never
+    include-binding-errors: never
 
 # V2 (V-05, V-06): JWT key read from the environment, short-lived tokens
 jwt:
@@ -41,8 +47,3 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
-
-spring.web.error:
-  include-message: always
-  include-exception: true
-  include-stacktrace: always
