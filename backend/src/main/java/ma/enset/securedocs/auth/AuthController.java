@@ -3,6 +3,7 @@ package ma.enset.securedocs.auth;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import java.util.Locale;
+import java.util.Optional;
 import ma.enset.securedocs.user.Role;
 import ma.enset.securedocs.user.User;
 import ma.enset.securedocs.user.UserRepository;
@@ -27,13 +28,19 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
     private final TokenService tokens;
     private final TokenDenylist denylist;
+    private final LoginRateLimiter rateLimiter;
 
     public AuthController(
-            UserRepository users, PasswordEncoder passwordEncoder, TokenService tokens, TokenDenylist denylist) {
+            UserRepository users,
+            PasswordEncoder passwordEncoder,
+            TokenService tokens,
+            TokenDenylist denylist,
+            LoginRateLimiter rateLimiter) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.tokens = tokens;
         this.denylist = denylist;
+        this.rateLimiter = rateLimiter;
     }
 
     @PostMapping("/register")
@@ -48,13 +55,22 @@ public class AuthController {
         return UserResponse.from(users.save(user));
     }
 
-    // VULN-06 (v1): no limit on failed attempts, passwords can be brute-forced
+    // V2 (V-07): failed attempts are limited per account; past the threshold the API answers 429.
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
-        User user = users.findByEmail(normalize(request.email()))
-                .filter(u -> passwordEncoder.matches(request.password(), u.getPasswordHash()))
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+        String email = normalize(request.email());
+        if (rateLimiter.isBlocked(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.TOO_MANY_REQUESTS, "Too many attempts, try again later");
+        }
+        Optional<User> found = users.findByEmail(email)
+                .filter(u -> passwordEncoder.matches(request.password(), u.getPasswordHash()));
+        if (found.isEmpty()) {
+            rateLimiter.recordFailure(email);
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
+        }
+        rateLimiter.reset(email);
+        User user = found.get();
         return new LoginResponse(tokens.createToken(user), UserResponse.from(user));
     }
 

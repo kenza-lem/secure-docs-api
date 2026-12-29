@@ -140,6 +140,21 @@ class SecurityFixTests {
         mvc.perform(get("/api/resources").header("Authorization", token)).andExpect(status().isUnauthorized());
     }
 
+    // V-07 : apres plusieurs echecs, la connexion repond 429.
+    @Test
+    void loginIsRateLimited() throws Exception {
+        register("brute07-fix@test.example");
+        for (int i = 0; i < 5; i++) {
+            mvc.perform(json(post("/api/auth/login"), credentials("brute07-fix@test.example", "mauvais")))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(json(post("/api/auth/login"), credentials("brute07-fix@test.example", "mauvais")))
+                .andExpect(status().isTooManyRequests());
+        // Pendant la fenetre, meme le bon mot de passe est bloque.
+        mvc.perform(json(post("/api/auth/login"), credentials("brute07-fix@test.example", PASSWORD)))
+                .andExpect(status().isTooManyRequests());
+    }
+
     // ---- helpers ----
 
     private void create(String token, String title) throws Exception {

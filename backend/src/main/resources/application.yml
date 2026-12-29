@@ -23,6 +23,11 @@ jwt:
   secret: ${JWT_SECRET:}
   ttl: PT30M
 
+# V2 (V-07): limite des connexions ratees par compte
+login:
+  max-failures: 5
+  window: PT5M
+
 # VULN-07 (v1): Actuator fully exposed and detailed errors sent to clients
 management:
   endpoints:
