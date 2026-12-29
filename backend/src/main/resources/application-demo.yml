@@ -5,9 +5,5 @@ demo:
   bob-password: ${DEMO_BOB_PASSWORD}
   admin-password: ${DEMO_ADMIN_PASSWORD}
 
-# V2 (V-12): la documentation Swagger n'est disponible que sous le profil demo
-springdoc:
-  api-docs:
-    enabled: true
-  swagger-ui:
-    enabled: true
+# Note: l'activation de Swagger sous le profil demo est gérée dans application.yml
+# (document de profil), pour que l'override reste fiable avec le profil importé via .env.

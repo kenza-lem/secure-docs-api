@@ -47,3 +47,17 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
+
+---
+# V2 (V-12): under the "demo" profile only, re-enable the API docs / Swagger UI.
+# Kept in this file (as a profile document) so the override is reliable even when the
+# profile is activated from the imported .env.
+spring:
+  config:
+    activate:
+      on-profile: demo
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
