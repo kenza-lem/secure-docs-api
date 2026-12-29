@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: securedocs
+  config:
+    # Local settings, never committed (see .env.example)
+    import: "optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  # Local only: the application is meant to be attacked, never exposed
+  address: 127.0.0.1
+  port: 8082
+
+# VULN-07 (v1): Actuator fully exposed and detailed errors sent to clients
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+spring.web.error:
+  include-message: always
+  include-exception: true
+  include-stacktrace: always
