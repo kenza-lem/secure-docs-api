@@ -26,8 +26,12 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(Customizer.withDefaults())
-                // VULN-07 (v1): HTTP security headers are turned off
-                .headers(headers -> headers.disable())
+                // V2 (V-10, V-15): security headers are on. Defaults add nosniff, X-Frame-Options DENY
+                // and no-store cache control; we also send a strict Content-Security-Policy.
+                .headers(headers -> headers
+                        .contentSecurityPolicy(csp ->
+                                csp.policyDirectives("default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))
+                        .cacheControl(Customizer.withDefaults()))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         // V2 (V-06): la deconnexion exige un jeton valide ; le reste de /api/auth reste public

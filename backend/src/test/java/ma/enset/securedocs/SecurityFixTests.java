@@ -1,7 +1,9 @@
 package ma.enset.securedocs;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -168,6 +170,16 @@ class SecurityFixTests {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         assertEquals(first, second);
+    }
+
+    // V-10 / V-15 : l'API envoie les en-tetes de securite (nosniff, anti-cadre, CSP, no-store).
+    @Test
+    void apiSendsSecurityHeaders() throws Exception {
+        mvc.perform(get("/api/resources"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("X-Frame-Options", "DENY"))
+                .andExpect(header().exists("Content-Security-Policy"))
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
     }
 
     // ---- helpers ----
