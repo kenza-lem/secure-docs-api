@@ -1,0 +1,6 @@
+# Profil "demo" : comptes et documents de demonstration, uniquement en local.
+# V2 (V-08): les mots de passe viennent de l'environnement, jamais ecrits ici.
+demo:
+  alice-password: ${DEMO_ALICE_PASSWORD}
+  bob-password: ${DEMO_BOB_PASSWORD}
+  admin-password: ${DEMO_ADMIN_PASSWORD}
