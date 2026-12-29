@@ -1,0 +1,53 @@
+V-07 : les essais de connexion ratés sont-ils limités ?
+Endpoint : POST http://localhost:8082/api/auth/login
+Outil : curl.exe (localhost uniquement, tag v1, comptes de démo fictifs)
+Date : 2026-12-29
+
+--------------------------------------------------------------------
+COMMANDE (12 essais avec un mauvais mot de passe)
+--------------------------------------------------------------------
+for /l %i in (1,1,12) do curl.exe -s -o nul -w "essai %i -> HTTP %{http_code}\n" ^
+  -X POST http://localhost:8082/api/auth/login ^
+  -H "Content-Type: application/json" ^
+  -d "{\"email\":\"alice@example.test\",\"password\":\"mauvais-mot-de-passe\"}"
+
+(équivalent exécuté sous bash, même requête répétée 12 fois)
+
+--------------------------------------------------------------------
+RÉSULTAT
+--------------------------------------------------------------------
+essai 1  -> HTTP 401
+essai 2  -> HTTP 401
+essai 3  -> HTTP 401
+essai 4  -> HTTP 401
+essai 5  -> HTTP 401
+essai 6  -> HTTP 401
+essai 7  -> HTTP 401
+essai 8  -> HTTP 401
+essai 9  -> HTTP 401
+essai 10 -> HTTP 401
+essai 11 -> HTTP 401
+essai 12 -> HTTP 401
+
+Vérification du verrouillage : 13e essai avec le BON mot de passe du compte
+de démo (masqué : alice-demo-***) -> HTTP 200.
+=> Le compte n'est ni bloqué ni ralenti après 12 échecs.
+
+--------------------------------------------------------------------
+RÉPONSE TYPE D'UN ÉCHEC (401)
+--------------------------------------------------------------------
+HTTP/1.1 401
+Content-Type: application/json
+
+{
+  "timestamp": "2026-12-29T18:17:09.896Z",
+  "status": 401,
+  "error": "Unauthorized",
+  "exception": "org.springframework.web.server.ResponseStatusException",
+  "message": "Invalid email or password",
+  "path": "/api/auth/login",
+  "trace": "... (longue pile d'appels Spring renvoyée au client - voir V-13) ..."
+}
+
+Remarque : aucune en-tête du type Retry-After ni X-RateLimit n'est présente.
+Aucun secret ni jeton dans cette requête. Mot de passe de démo masqué.
