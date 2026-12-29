@@ -214,6 +214,15 @@ class SecurityFixTests {
                 .andExpect(jsonPath("$.exception").doesNotExist());
     }
 
+    // V-24 : l'inscription refuse les mots de passe trop courants.
+    @Test
+    void registerRejectsCommonPasswords() throws Exception {
+        mvc.perform(json(post("/api/auth/register"), credentials("weak24-fix@test.example", "password123")))
+                .andExpect(status().isBadRequest());
+        mvc.perform(json(post("/api/auth/register"), credentials("strong24-fix@test.example", "ph4re-unique-07x2z")))
+                .andExpect(status().isCreated());
+    }
+
     // ---- helpers ----
 
     private void create(String token, String title) throws Exception {

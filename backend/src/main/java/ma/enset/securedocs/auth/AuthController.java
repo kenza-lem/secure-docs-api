@@ -29,24 +29,31 @@ public class AuthController {
     private final TokenService tokens;
     private final TokenDenylist denylist;
     private final LoginRateLimiter rateLimiter;
+    private final CommonPasswords commonPasswords;
 
     public AuthController(
             UserRepository users,
             PasswordEncoder passwordEncoder,
             TokenService tokens,
             TokenDenylist denylist,
-            LoginRateLimiter rateLimiter) {
+            LoginRateLimiter rateLimiter,
+            CommonPasswords commonPasswords) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.tokens = tokens;
         this.denylist = denylist;
         this.rateLimiter = rateLimiter;
+        this.commonPasswords = commonPasswords;
     }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public RegisterResponse register(@Valid @RequestBody RegisterRequest request) {
         String email = normalize(request.email());
+        // V2 (V-24): reject passwords that are too common (same answer whether the account exists or not).
+        if (commonPasswords.isCommon(request.password())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password too common");
+        }
         // V2 (V-09): always hash, so the response time does not reveal whether the account exists.
         String hash = passwordEncoder.encode(request.password());
         if (!users.existsByEmail(email)) {
