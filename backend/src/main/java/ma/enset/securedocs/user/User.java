@@ -48,6 +48,11 @@ public class User {
         return passwordHash;
     }
 
+    // V2 (V-08): permet de remplacer le hash (neutralisation des comptes de demo hors profil demo)
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     public Role getRole() {
         return role;
     }

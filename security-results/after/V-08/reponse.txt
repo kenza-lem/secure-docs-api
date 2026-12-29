@@ -1,4 +1,10 @@
-L'API tourne avec le profil 'demo' (SPRING_PROFILES_ACTIVE=demo).
-Les comptes alice/bob/admin existent et leurs mots de passe viennent des variables
-DEMO_*_PASSWORD (voir application-demo.yml). Sans le profil demo, le bean DemoData
-n'est pas charge : verifie par le test V08DemoProfileTest (aucun compte de demo).
+1. Base NEUVE (0 compte), sans profil demo :
+   login admin (ancien mdp v1) -> HTTP 401
+
+2. Base ACTUELLE, sans profil demo, apres neutralisation au demarrage :
+   login admin (ancien mdp) -> HTTP 401
+   login alice (ancien mdp) -> HTTP 401
+   login bob   (ancien mdp) -> HTTP 401
+
+=> Hors profil demo, l'ancien mot de passe de demonstration ne fonctionne plus.
+   (Sous profil demo, les comptes restent utilisables pour la demo locale.)
