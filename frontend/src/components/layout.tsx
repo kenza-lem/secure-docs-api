@@ -2,10 +2,21 @@ import { LogOut } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
+import { api } from '@/lib/api'
 import { clearSession, useUser } from '@/lib/session'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? 'font-medium' : 'text-muted-foreground hover:text-foreground'
+
+// V2 (V-06): on révoque le jeton côté serveur, puis on vide la session locale
+async function logout() {
+  try {
+    await api.logout()
+  } catch {
+    // Même si l'appel échoue, on efface la session locale
+  }
+  clearSession()
+}
 
 export function Layout() {
   const user = useUser()
@@ -27,7 +38,7 @@ export function Layout() {
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden text-muted-foreground sm:inline">{user?.email}</span>
             <ThemeToggle />
-            <Button variant="outline" onClick={clearSession}>
+            <Button variant="outline" onClick={logout}>
               <LogOut /> Déconnexion
             </Button>
           </div>

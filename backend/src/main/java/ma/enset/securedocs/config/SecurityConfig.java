@@ -30,6 +30,8 @@ public class SecurityConfig {
                 .headers(headers -> headers.disable())
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        // V2 (V-06): la deconnexion exige un jeton valide ; le reste de /api/auth reste public
+                        .requestMatchers("/api/auth/logout").authenticated()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         // VULN-07 (v1): every Actuator endpoint is public

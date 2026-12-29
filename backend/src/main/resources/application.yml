@@ -18,6 +18,11 @@ server:
   address: 127.0.0.1
   port: 8082
 
+# V2 (V-05, V-06): JWT key read from the environment, short-lived tokens
+jwt:
+  secret: ${JWT_SECRET:}
+  ttl: PT30M
+
 # VULN-07 (v1): Actuator fully exposed and detailed errors sent to clients
 management:
   endpoints:

@@ -72,6 +72,8 @@ export const api = {
     request<User>('POST', '/api/auth/register', { email, password }),
   login: (email: string, password: string) =>
     request<{ token: string; user: User }>('POST', '/api/auth/login', { email, password }),
+  // V2 (V-06): la deconnexion revoque le jeton cote serveur
+  logout: () => request<void>('POST', '/api/auth/logout'),
   listDocs: (query: string, signal?: AbortSignal) =>
     request<Doc[]>(
       'GET',

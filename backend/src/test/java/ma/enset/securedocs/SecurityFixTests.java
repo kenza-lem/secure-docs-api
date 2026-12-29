@@ -9,12 +9,24 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import com.jayway.jsonpath.JsonPath;
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import javax.crypto.spec.SecretKeySpec;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwsHeader;
+import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,8 +42,14 @@ class SecurityFixTests {
 
     private static final String PASSWORD = "test-password-1";
 
+    // Ancienne cle d'exemple de la v1 (publique, pas un secret) : un jeton signe avec elle doit etre refuse.
+    private static final String OLD_V1_KEY = "a-string-secret-at-least-256-bits-long";
+
     @Autowired
     private MockMvc mvc;
+
+    @Autowired
+    private JwtDecoder jwtDecoder;
 
     // V-01 / V-02 : un utilisateur ne peut ni lire, ni modifier, ni supprimer le document d'un autre.
     @Test
@@ -80,6 +98,46 @@ class SecurityFixTests {
         mvc.perform(get("/api/resources").param("q", "' OR '1'='1").header("Authorization", alice))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    // V-05 : un jeton signe avec l'ancienne cle d'exemple est refuse.
+    @Test
+    void tokenSignedWithOldKeyIsRejected() throws Exception {
+        var oldKey = new SecretKeySpec(OLD_V1_KEY.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        var oldEncoder = new NimbusJwtEncoder(new ImmutableSecret<>(oldKey));
+        Instant now = Instant.now();
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+                .subject("1").issuedAt(now).expiresAt(now.plusSeconds(600))
+                .claim("email", "pirate@test.example").claim("role", "ADMIN").build();
+        String forged = oldEncoder
+                .encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
+                .getTokenValue();
+
+        mvc.perform(get("/api/resources").header("Authorization", "Bearer " + forged))
+                .andExpect(status().isUnauthorized());
+    }
+
+    // V-06 : le jeton porte une expiration, et il est refuse apres la deconnexion.
+    @Test
+    void tokenHasExpiryAndIsRejectedAfterLogout() throws Exception {
+        String body = mvc.perform(json(post("/api/auth/register"), credentials("logout-fix@test.example", PASSWORD)))
+                .andExpect(status().is2xxSuccessful())
+                .andReturn().getResponse().getContentAsString();
+        body = mvc.perform(json(post("/api/auth/login"), credentials("logout-fix@test.example", PASSWORD)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String raw = JsonPath.read(body, "$.token");
+        String token = "Bearer " + raw;
+
+        // Le jeton a bien une date d'expiration.
+        assertNotNull(jwtDecoder.decode(raw).getExpiresAt());
+
+        // Il marche...
+        mvc.perform(get("/api/resources").header("Authorization", token)).andExpect(status().isOk());
+        // ...puis la deconnexion le revoque...
+        mvc.perform(post("/api/auth/logout").header("Authorization", token)).andExpect(status().isNoContent());
+        // ...et il ne marche plus.
+        mvc.perform(get("/api/resources").header("Authorization", token)).andExpect(status().isUnauthorized());
     }
 
     // ---- helpers ----
