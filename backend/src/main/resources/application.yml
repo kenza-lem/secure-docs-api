@@ -28,12 +28,20 @@ login:
   max-failures: 5
   window: PT5M
 
-# VULN-07 (v1): Actuator fully exposed and detailed errors sent to clients
+# V2 (V-12): only the health endpoint is exposed
 management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: health
+
+# V2 (V-12): API docs and Swagger UI are off by default, only on under the "demo" profile
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
 spring.web.error:
   include-message: always
   include-exception: true

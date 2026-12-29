@@ -38,8 +38,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/logout").authenticated()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        // VULN-07 (v1): every Actuator endpoint is public
-                        .requestMatchers("/actuator/**").permitAll()
+                        // V2 (V-12): only health is public; any other actuator endpoint needs authentication
+                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/actuator/**").authenticated()
                         // V2 (V-03): the admin API now requires the ADMIN role, not just a login
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

@@ -197,6 +197,13 @@ class SecurityFixTests {
                 .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
 
+    // V-12 : seul /actuator/health est public ; les autres endpoints Actuator sont refuses sans jeton.
+    @Test
+    void actuatorExposesOnlyHealth() throws Exception {
+        mvc.perform(get("/actuator/health")).andExpect(status().isOk());
+        mvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
+    }
+
     // ---- helpers ----
 
     private void create(String token, String title) throws Exception {

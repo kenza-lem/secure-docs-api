@@ -4,3 +4,10 @@ demo:
   alice-password: ${DEMO_ALICE_PASSWORD}
   bob-password: ${DEMO_BOB_PASSWORD}
   admin-password: ${DEMO_ADMIN_PASSWORD}
+
+# V2 (V-12): la documentation Swagger n'est disponible que sous le profil demo
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
