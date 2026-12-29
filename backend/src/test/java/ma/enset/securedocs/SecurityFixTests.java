@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.jayway.jsonpath.JsonPath;
@@ -153,6 +154,20 @@ class SecurityFixTests {
         // Pendant la fenetre, meme le bon mot de passe est bloque.
         mvc.perform(json(post("/api/auth/login"), credentials("brute07-fix@test.example", PASSWORD)))
                 .andExpect(status().isTooManyRequests());
+    }
+
+    // V-09 : l'inscription renvoie la meme reponse, que l'e-mail existe ou non.
+    @Test
+    void registerDoesNotRevealWhetherEmailExists() throws Exception {
+        String first = mvc.perform(json(post("/api/auth/register"), credentials("enum09@test.example", PASSWORD)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").doesNotExist())
+                .andExpect(jsonPath("$.role").doesNotExist())
+                .andReturn().getResponse().getContentAsString();
+        String second = mvc.perform(json(post("/api/auth/register"), credentials("enum09@test.example", PASSWORD)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        assertEquals(first, second);
     }
 
     // ---- helpers ----

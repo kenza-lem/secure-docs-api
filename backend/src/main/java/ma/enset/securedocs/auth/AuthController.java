@@ -45,14 +45,16 @@ public class AuthController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponse register(@Valid @RequestBody RegisterRequest request) {
+    public RegisterResponse register(@Valid @RequestBody RegisterRequest request) {
         String email = normalize(request.email());
-        if (users.existsByEmail(email)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
+        // V2 (V-09): always hash, so the response time does not reveal whether the account exists.
+        String hash = passwordEncoder.encode(request.password());
+        if (!users.existsByEmail(email)) {
+            // The role is never read from the request: every new account is a USER
+            users.save(new User(email, hash, Role.USER));
         }
-        // The role is never read from the request: every new account is a USER
-        User user = new User(email, passwordEncoder.encode(request.password()), Role.USER);
-        return UserResponse.from(users.save(user));
+        // Same body whether the account was just created or already existed.
+        return new RegisterResponse(email);
     }
 
     // V2 (V-07): failed attempts are limited per account; past the threshold the API answers 429.
