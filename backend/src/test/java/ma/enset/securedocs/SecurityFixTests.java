@@ -223,6 +223,22 @@ class SecurityFixTests {
                 .andExpect(status().isCreated());
     }
 
+    // V-23 : la validation d'entree rejette toujours titre vide et contenu trop long.
+    @Test
+    void resourceValidationStillRejectsBadInput() throws Exception {
+        String token = register("val23-fix@test.example");
+        mvc.perform(json(post("/api/resources").header("Authorization", token),
+                        "{\"title\":\"\",\"content\":\"ok\"}"))
+                .andExpect(status().isBadRequest());
+        String tooLong = "a".repeat(10001);
+        mvc.perform(json(post("/api/resources").header("Authorization", token),
+                        "{\"title\":\"Titre\",\"content\":\"" + tooLong + "\"}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(json(post("/api/resources").header("Authorization", token),
+                        "{\"title\":\"Titre\",\"content\":\"contenu valide\"}"))
+                .andExpect(status().isCreated());
+    }
+
     // ---- helpers ----
 
     private void create(String token, String title) throws Exception {
