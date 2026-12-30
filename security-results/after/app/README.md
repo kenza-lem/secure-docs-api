@@ -17,8 +17,13 @@ jeton inutilisable), `../V-10/capture-02.png` (application rendue sous la CSP st
 Les images `V-xx/capture-01.png` sont des **rejeux par script** (requête/réponse réelles,
 masquées) — voir le bandeau en haut de chaque image.
 
-## Note (à signaler)
-En mode développement (`npm run dev`), la CSP stricte ajoutée en v2 (`script-src 'self'`)
-bloque le script en ligne injecté par Vite : l'application ne s'affiche pas. Les captures
-ont donc été prises sur le **build de production** servi par `vite preview` (port 5173,
-mêmes en-têtes de sécurité, pas de script en ligne), sans modifier le code.
+## Note — CSP dev vs build
+Ces captures ont été prises sur le **build de production** servi par `vite preview`
+(port 5173, CSP stricte).
+
+Au départ, `npm run dev` affichait une page blanche : la CSP stricte (`script-src 'self'`)
+bloquait le script en ligne injecté par le HMR de Vite. **Corrigé** : la CSP est désormais
+assouplie **uniquement pour le serveur de dev** (`'unsafe-inline' 'unsafe-eval'` ajoutés à
+`script-src`), tandis que le **build et `vite preview` gardent la CSP stricte**. Détails et
+vérification dans `../V-15/notes.md`. Vérifié au navigateur : `npm run dev` et `vite preview`
+affichent l'application **sans erreur CSP**.
