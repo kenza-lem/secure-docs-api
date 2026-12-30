@@ -1,0 +1,387 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from /src/docs/openapi.json (in 1.26s)
+
+     Base URL:         http://host.docker.internal:8082
+     Specification:    Open API 3.1.0
+     Operations:       8 selected / 8 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+
+ ⏭   Examples (in 0.01s)
+
+     ⏭  8 skipped
+
+ ❌  Coverage (in 2.83s)
+
+     ❌ 8 failed
+
+ ❌  Fuzzing (in 4.94s)
+
+     ❌ 8 failed
+
+ ❌  Stateful (in 5.65s)
+
+     Scenarios:    65
+     API Links:    10 covered / 10 selected / 10 total (10 inferred)
+
+     ✅ 55 passed  ❌ 10 failed
+
+=================================== FAILURES ===================================
+__________________________ DELETE /api/resources/{id} __________________________
+1. Test Case ID: Dj1k0L
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X DELETE http://host.docker.internal:8082/api/resources/1
+
+    st replay Dj1k0L
+
+2. Test Case ID: y5Tx38
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 204
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T23:32:09.416Z","status":404,"error":"Not Found","path":"/api/resources/3"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/3
+
+    st replay y5Tx38
+
+_____________________________ GET /api/admin/users _____________________________
+1. Test Case ID: IvxU27
+
+- ST103 Undocumented status code
+
+    Received: 403
+    Documented: 200
+
+[403] Forbidden:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/admin/users
+
+    st replay IvxU27
+
+______________________________ GET /api/resources ______________________________
+1. Test Case ID: xjwLhc
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET 'http://host.docker.internal:8082/api/resources?q='
+
+    st replay xjwLhc
+
+2. Test Case ID: HJXGBx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:08.220Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://host.docker.internal:8082/api/resources?=false'
+
+    st replay HJXGBx
+
+___________________________ GET /api/resources/{id} ____________________________
+1. Test Case ID: WpsVWf
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T23:32:04.362Z","status":404,"error":"Not Found","path":"/api/resources/-9223372036854775808"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/-9223372036854775808
+
+    st replay WpsVWf
+
+_____________________________ POST /api/auth/login _____________________________
+1. Test Case ID: Hd1xv7
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"timestamp":"2026-12-29T23:32:03.675Z","status":401,"error":"Unauthorized","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay Hd1xv7
+
+2. Test Case ID: m09pO9
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:05.124Z","status":400,"error":"Bad Request","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay m09pO9
+
+3. Test Case ID: qTqYWJ
+
+- ST103 Undocumented status code
+
+    Received: 429
+    Documented: 200
+
+[429] Too Many Requests:
+
+    `{"timestamp":"2026-12-29T23:32:05.462Z","status":429,"error":"Too Many Requests","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+    st replay qTqYWJ
+
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: W6DmAt
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:04.045Z","status":400,"error":"Bad Request","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/auth/register
+
+    st replay W6DmAt
+
+_____________________________ POST /api/resources ______________________________
+1. Test Case ID: Bnct8n
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:04.132Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8082/api/resources
+
+    st replay Bnct8n
+
+___________________________ PUT /api/resources/{id} ____________________________
+1. Test Case ID: pvU2cg
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:04.337Z","status":400,"error":"Bad Request","path":"/api/resources/2"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8082/api/resources/2
+
+    st replay pvU2cg
+
+2. Test Case ID: vMUEj8
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T23:32:08.609Z","status":404,"error":"Not Found","path":"/api/resources/1"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "Document fictif d'"'"'Alice : code du casier 0000.", "title": "Notes personnelles"}' http://host.docker.internal:8082/api/resources/1
+
+    st replay vMUEj8
+
+________________________________ Stateful tests ________________________________
+1. Test Case ID: hnmwPn
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/content (was string, became boolean)
+      - violates `type` at /properties/title (was string, became number)
+
+[201] Created:
+
+    `{"id":35,"title":"-0.3333333333333333","content":"false","owner":"alice@example.test","createdAt":"2026-12-29T23:32:11.724484200Z","updatedAt":"2026-12-29T23:32:11.724484200Z"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00eb": "", "\u00d7o3\u00a6\u0088q\u00aa\u0000\u00b7\udb3d\ude5c\u00e6": {"": {"\ud8fe\udfd7\u00dd": null}}, "\udbd3\udd4f:\u009f\u00a0\u008b\ud961\ude65_": {"\ud9c4\ude77\u000f<\u00c8\u00d0&\u00c3\u0003\u001eg": {"": "\udbdc\udfe4", "\u00e9": -1775660949, "\u00da_": null}, "\u00ca": {"\u0004\udb05\udc73\u00d1\u009eZ\uda5a\udc0e\u00a1\u0018\u00f0\u96d4\ud867\udeb0#~\u0013\u00a0!": [], "\u00ed\u00f4\u00ef'"'"'\u001f\u00fb": "\u00f1\u00f0\udaf7\udd93I\ud821\udd66\u00ff\u0092\u00fd\ud9df\ude15W", "\u001b'"'"'\u00b3\u00de\udabc\uded7\u00e7\u008b\u001dB\udb2b\ude66W\u00d9\ud849\udec9\u0002\udb18\ude17\u00d1\u007f": null}}, "\ud8b7\udd4a\u00b5N": [], "\u00a7\u0005&\u0006iRo": {"\u00e0\udb09\udeec\u0013\u000e\u008a": -1.7537052368862394e-262, "nil": true, "\ud814\udda4\u6395?0,": null}, "title": -0.3333333333333333, "content": false}' http://host.docker.internal:8082/api/resources
+
+    st replay hnmwPn
+
+2. Test Case ID: kBjTSx
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T23:32:12.555Z","status":500,"error":"Internal Server Error","path":"/api/resources/41"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/41
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "\uda6f\ude6d\u0014_\u0096\u00aa\u0000\u00b1B\u0017\u00b0\u00c0\u0086", "title": "\u00c4F\u00dc\u00f8T\u00d2\u00af\u0093\ud866\udf2c2\u00e9\u0081\u009f\u0095\u00e0"}' http://host.docker.internal:8082/api/resources/41
+
+    st replay kBjTSx
+
+3. Test Case ID: eCJlov
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T23:32:12.652Z","status":500,"error":"Internal Server Error","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "\n\u00e5M)\u00d64", "title": "\u00e3\u0000\u00aa"}' http://host.docker.internal:8082/api/resources
+
+    st replay eCJlov
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 2 operations returned only 401/403 responses
+
+401 Unauthorized (1 operation):
+  - POST /api/auth/login
+403 Forbidden (1 operation):
+  - GET /api/admin/users
+
+💡 Ensure valid authentication credentials are set via `--auth` or `-H`
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 8/8
+  Tested: 8
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST101 Server error: 2
+  ❌ ST202 Schema-valid request rejected: 2
+  ❌ ST201 Schema-violating request accepted: 1
+  ❌ ST103 Undocumented status code: 15
+
+For more information, run `st explain <code>` for ST101, ST103, ST201, ST202.
+
+Warnings:
+  ⚠️ Authentication failed: 2 operations returned only 401/403 responses
+
+_______________________________ Schema Coverage ________________________________
+
+Operations           8/8   100.0%
+Parameters           2/8    25.0%  (6 partial)
+Keywords            25/42   59.5%  (17 partial)
+Responses            6/8    75.0%
+Response Keywords   49/73   67.1%
+
+HTML report         ./schema-coverage.html
+
+Test cases:
+  445 generated, 16 found 20 unique failures
+
+Reports:
+  - JUnit: /src/security-results/after/schemathesis/junit-20261229T233159Z.xml
+
+Seed: 42
+
+======================= 20 failures, 1 warning in 13.64s =======================

@@ -1,0 +1,1 @@
+GET /api/resources/999999  (ressource inexistante, jeton USER)

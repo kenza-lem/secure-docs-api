@@ -1,0 +1,10 @@
+1. Base NEUVE (0 compte), sans profil demo :
+   login admin (ancien mdp v1) -> HTTP 401
+
+2. Base ACTUELLE, sans profil demo, apres neutralisation au demarrage :
+   login admin (ancien mdp) -> HTTP 401
+   login alice (ancien mdp) -> HTTP 401
+   login bob   (ancien mdp) -> HTTP 401
+
+=> Hors profil demo, l'ancien mot de passe de demonstration ne fonctionne plus.
+   (Sous profil demo, les comptes restent utilisables pour la demo locale.)

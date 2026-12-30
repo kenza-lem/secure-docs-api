@@ -1,0 +1,1 @@
+GET /api/resources?q=' OR '1'='1   (jeton USER alice)

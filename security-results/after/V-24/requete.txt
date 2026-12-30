@@ -1,0 +1,1 @@
+POST /api/auth/register  (mot de passe tres courant de la liste de blocage: [MOTDEPASSE-MASQUE])

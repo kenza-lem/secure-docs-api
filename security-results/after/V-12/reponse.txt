@@ -1,0 +1,4 @@
+health -> HTTP 200 : {"groups":["liveness","readiness"],"status":"UP"}
+env    -> HTTP 401 (refuse, pas de details de configuration)
+
+Note: Swagger/api-docs ne sont actifs que sous le profil demo (application-demo.yml).

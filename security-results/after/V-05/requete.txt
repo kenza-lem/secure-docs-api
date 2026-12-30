@@ -1,0 +1,2 @@
+GET /api/resources
+Authorization: Bearer [JWT-MASQUE]   (jeton forge avec l'ancienne cle v1 divulguee)

@@ -28,4 +28,4 @@ npm run build
 - Le menu « Utilisateurs » est masqué aux non-administrateurs, mais seul le contrôle
   fait par l'API protège réellement les données.
 - Le jeton est gardé dans `sessionStorage` : il disparaît à la déconnexion ou à la
-  fermeture de l'onglet. L'API, elle, ne le révoque pas.
+  fermeture de l'onglet. Depuis la v2, l'API le révoque aussi à la déconnexion.

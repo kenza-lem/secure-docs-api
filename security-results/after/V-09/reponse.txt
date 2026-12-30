@@ -1,0 +1,7 @@
+nouvel e-mail (1): {"email":"enum09@example.test"}
+201
+meme e-mail  (2): {"email":"enum09@example.test"}
+201
+e-mail existant : {"email":"alice@example.test"}
+201
+=> meme statut et meme corps dans les trois cas (pas de 409, pas de fuite)

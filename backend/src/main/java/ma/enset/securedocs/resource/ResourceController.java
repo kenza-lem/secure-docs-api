@@ -36,8 +36,8 @@ public class ResourceController {
     }
 
     @GetMapping("/{id}")
-    public ResourceResponse get(@PathVariable("id") Long id) {
-        return service.get(id);
+    public ResourceResponse get(@AuthenticationPrincipal Jwt jwt, @PathVariable("id") Long id) {
+        return service.get(id, userId(jwt), isAdmin(jwt));
     }
 
     @PostMapping
@@ -47,17 +47,22 @@ public class ResourceController {
     }
 
     @PutMapping("/{id}")
-    public ResourceResponse update(@PathVariable("id") Long id, @Valid @RequestBody ResourceRequest request) {
-        return service.update(id, request);
+    public ResourceResponse update(
+            @AuthenticationPrincipal Jwt jwt, @PathVariable("id") Long id, @Valid @RequestBody ResourceRequest request) {
+        return service.update(id, userId(jwt), isAdmin(jwt), request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable("id") Long id) {
-        service.delete(id);
+    public void delete(@AuthenticationPrincipal Jwt jwt, @PathVariable("id") Long id) {
+        service.delete(id, userId(jwt), isAdmin(jwt));
     }
 
     private static Long userId(Jwt jwt) {
         return Long.valueOf(jwt.getSubject());
+    }
+
+    private static boolean isAdmin(Jwt jwt) {
+        return "ADMIN".equals(jwt.getClaimAsString("role"));
     }
 }

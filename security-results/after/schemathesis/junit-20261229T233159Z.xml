@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="9" skipped="0" tests="9" time="13.156049">
+  <testsuite name="schemathesis" hostname="d9fab2e7fc25" errors="0" failures="9" skipped="0" tests="9" time="13.156049">
+    <testcase name="POST /api/auth/login" time="3.024197">
+      <failure type="failure" message="ST103">1. Test Case ID: Hd1xv7
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"timestamp":"2026-12-29T23:32:03.675Z","status":401,"error":"Unauthorized","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: m09pO9
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:05.124Z","status":400,"error":"Bad Request","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login
+
+2. Test Case ID: qTqYWJ
+
+- ST103 Undocumented status code
+
+    Received: 429
+    Documented: 200
+
+[429] Too Many Requests:
+
+    `{"timestamp":"2026-12-29T23:32:05.462Z","status":429,"error":"Too Many Requests","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8082/api/auth/login</failure>
+    </testcase>
+    <testcase name="POST /api/auth/register" time="1.967927">
+      <failure type="failure" message="ST103">1. Test Case ID: W6DmAt
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:04.045Z","status":400,"error":"Bad Request","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/auth/register</failure>
+    </testcase>
+    <testcase name="POST /api/resources" time="0.719222">
+      <failure type="failure" message="ST103, ST202">1. Test Case ID: Bnct8n
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:04.132Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8082/api/resources</failure>
+    </testcase>
+    <testcase name="GET /api/admin/users" time="0.055946">
+      <failure type="failure" message="ST103">1. Test Case ID: IvxU27
+
+- ST103 Undocumented status code
+
+    Received: 403
+    Documented: 200
+
+[403] Forbidden:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/admin/users</failure>
+    </testcase>
+    <testcase name="GET /api/resources" time="0.510250">
+      <failure type="failure" message="ST103">1. Test Case ID: xjwLhc
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X GET 'http://host.docker.internal:8082/api/resources?q='</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: HJXGBx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:08.220Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://host.docker.internal:8082/api/resources?=false'</failure>
+    </testcase>
+    <testcase name="PUT /api/resources/{id}" time="0.516060">
+      <failure type="failure" message="ST103, ST202">1. Test Case ID: pvU2cg
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-29T23:32:04.337Z","status":400,"error":"Bad Request","path":"/api/resources/2"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8082/api/resources/2</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: vMUEj8
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T23:32:08.609Z","status":404,"error":"Not Found","path":"/api/resources/1"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "Document fictif d'"'"'Alice : code du casier 0000.", "title": "Notes personnelles"}' http://host.docker.internal:8082/api/resources/1</failure>
+    </testcase>
+    <testcase name="GET /api/resources/{id}" time="0.397629">
+      <failure type="failure" message="ST103">1. Test Case ID: WpsVWf
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T23:32:04.362Z","status":404,"error":"Not Found","path":"/api/resources/-9223372036854775808"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/-9223372036854775808</failure>
+    </testcase>
+    <testcase name="DELETE /api/resources/{id}" time="0.563687">
+      <failure type="failure" message="ST103">1. Test Case ID: Dj1k0L
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204
+
+[401] Unauthorized:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X DELETE http://host.docker.internal:8082/api/resources/1</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: y5Tx38
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 204
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-29T23:32:09.416Z","status":404,"error":"Not Found","path":"/api/resources/3"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/3</failure>
+    </testcase>
+    <testcase name="Stateful tests" time="5.401133">
+      <failure type="failure" message="ST201">1. Test Case ID: hnmwPn
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/content (was string, became boolean)
+      - violates `type` at /properties/title (was string, became number)
+
+[201] Created:
+
+    `{"id":35,"title":"-0.3333333333333333","content":"false","owner":"alice@example.test","createdAt":"2026-12-29T23:32:11.724484200Z","updatedAt":"2026-12-29T23:32:11.724484200Z"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00eb": "", "\u00d7o3\u00a6\u0088q\u00aa\u0000\u00b7\udb3d\ude5c\u00e6": {"": {"\ud8fe\udfd7\u00dd": null}}, "\udbd3\udd4f:\u009f\u00a0\u008b\ud961\ude65_": {"\ud9c4\ude77\u000f&lt;\u00c8\u00d0&amp;\u00c3\u0003\u001eg": {"": "\udbdc\udfe4", "\u00e9": -1775660949, "\u00da_": null}, "\u00ca": {"\u0004\udb05\udc73\u00d1\u009eZ\uda5a\udc0e\u00a1\u0018\u00f0\u96d4\ud867\udeb0#~\u0013\u00a0!": [], "\u00ed\u00f4\u00ef'"'"'\u001f\u00fb": "\u00f1\u00f0\udaf7\udd93I\ud821\udd66\u00ff\u0092\u00fd\ud9df\ude15W", "\u001b'"'"'\u00b3\u00de\udabc\uded7\u00e7\u008b\u001dB\udb2b\ude66W\u00d9\ud849\udec9\u0002\udb18\ude17\u00d1\u007f": null}}, "\ud8b7\udd4a\u00b5N": [], "\u00a7\u0005&amp;\u0006iRo": {"\u00e0\udb09\udeec\u0013\u000e\u008a": -1.7537052368862394e-262, "nil": true, "\ud814\udda4\u6395?0,": null}, "title": -0.3333333333333333, "content": false}' http://host.docker.internal:8082/api/resources</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: kBjTSx
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T23:32:12.555Z","status":500,"error":"Internal Server Error","path":"/api/resources/41"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8082/api/resources/41
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "\uda6f\ude6d\u0014_\u0096\u00aa\u0000\u00b1B\u0017\u00b0\u00c0\u0086", "title": "\u00c4F\u00dc\u00f8T\u00d2\u00af\u0093\ud866\udf2c2\u00e9\u0081\u009f\u0095\u00e0"}' http://host.docker.internal:8082/api/resources/41</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: eCJlov
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-29T23:32:12.652Z","status":500,"error":"Internal Server Error","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "\n\u00e5M)\u00d64", "title": "\u00e3\u0000\u00aa"}' http://host.docker.internal:8082/api/resources</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

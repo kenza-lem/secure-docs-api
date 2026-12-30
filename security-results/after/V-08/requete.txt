@@ -1,0 +1,9 @@
+Hors profil "demo", au demarrage, DemoAccountNeutralizer remplace le mot de passe des
+comptes de demo presents (alice/bob/admin @example.test) par une valeur aleatoire jamais
+affichee. Aucune suppression.
+
+Verifications (mots de passe lus depuis .env, jamais affiches) :
+1. Base NEUVE, sans profil demo : POST /api/auth/login admin@example.test (ancien mdp v1)
+2. Base ACTUELLE, sans profil demo (apres neutralisation) :
+   POST /api/auth/login pour admin@example.test, alice@example.test, bob@example.test
+   avec l'ancien mot de passe de demonstration

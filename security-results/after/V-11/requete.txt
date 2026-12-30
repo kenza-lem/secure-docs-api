@@ -1,0 +1,2 @@
+OPTIONS /api/resources  Origin: http://evil.example
+OPTIONS /api/resources  Origin: http://localhost:5173

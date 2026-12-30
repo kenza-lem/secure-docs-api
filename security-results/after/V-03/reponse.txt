@@ -1,0 +1,4 @@
+USER  -> HTTP 403
+
+ADMIN -> HTTP 200 (liste renvoyee, tronquee)
+[{"id":1,"email":"alice@example.test","role":"USER"},{"id":2,"email":"bob@example.test","role":"USER"},{"id":3,"email":"admin@example.test","role":"ADMIN"},{"id":4,"email":"[EMAIL-MASQUE]","role":"USER"},{"id":5,"email":"ibtissam@test.local","role":"USER"},{"id":6,"email":"commun@test.lo

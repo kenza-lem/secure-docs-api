@@ -1,0 +1,707 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from /docs/openapi.json (in 3.07s)
+
+     Base URL:         http://host.docker.internal:8092
+     Specification:    Open API 3.1.0
+     Operations:       8 selected / 8 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+
+ ⏭   Examples (in 0.03s)
+
+     ⏭  8 skipped
+
+ ❌  Coverage (in 12.89s)
+
+     ❌ 8 failed
+
+ ❌  Fuzzing (in 13.65s)
+
+     ❌ 8 failed
+
+ ❌  Stateful (in 13.36s)
+
+     Scenarios:    57
+     API Links:    10 covered / 10 selected / 10 total (10 inferred)
+
+     ✅ 49 passed  ❌ 8 failed
+
+=================================== FAILURES ===================================
+__________________________ DELETE /api/resources/{id} __________________________
+1. Test Case ID: UWM2lo
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X DELETE http://host.docker.internal:8092/api/resources/1
+
+    st replay UWM2lo
+
+2. Test Case ID: KMaASL
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 204
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:49.674Z","status":400,"error":"Bad Request","path":"/api/resources/9223372036854775808"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/resources/9223372036854775808
+
+    st replay KMaASL
+
+3. Test Case ID: dwS5Kp
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 204
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-30T13:33:49.837Z","status":404,"error":"Not Found","path":"/api/resources/9223372036854775806"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/resources/9223372036854775806
+
+    st replay dwS5Kp
+
+4. Test Case ID: fM70hd
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:49.994Z","status":500,"error":"Internal Server Error","path":"/api/resources/1"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://host.docker.internal:8092/api/resources/1
+
+    st replay fM70hd
+
+_____________________________ GET /api/admin/users _____________________________
+1. Test Case ID: RA0UQm
+
+- ST103 Undocumented status code
+
+    Received: 403
+    Documented: 200
+
+[403] Forbidden:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/admin/users
+
+    st replay RA0UQm
+
+2. Test Case ID: 0MhNAV
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET http://host.docker.internal:8092/api/admin/users
+
+    st replay 0MhNAV
+
+______________________________ GET /api/resources ______________________________
+1. Test Case ID: E2WzB9
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET 'http://host.docker.internal:8092/api/resources?q='
+
+    st replay E2WzB9
+
+2. Test Case ID: rI2VNG
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:47.690Z","status":500,"error":"Internal Server Error","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' 'http://host.docker.internal:8092/api/resources?q='
+
+    st replay rI2VNG
+
+3. Test Case ID: ecmeTq
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:58.842Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://host.docker.internal:8092/api/resources?=false'
+
+    st replay ecmeTq
+
+___________________________ GET /api/resources/{id} ____________________________
+1. Test Case ID: VGt3kC
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-30T13:33:49.180Z","status":404,"error":"Not Found","path":"/api/resources/-9223372036854775808"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/resources/-9223372036854775808
+
+    st replay VGt3kC
+
+2. Test Case ID: LJdrc7
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET http://host.docker.internal:8092/api/resources/-9223372036854775808
+
+    st replay LJdrc7
+
+3. Test Case ID: 01q4Z3
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:49.209Z","status":400,"error":"Bad Request","path":"/api/resources/9223372036854775808"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/resources/9223372036854775808
+
+    st replay 01q4Z3
+
+4. Test Case ID: 3MJbun
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:49.523Z","status":500,"error":"Internal Server Error","path":"/api/resources/-9223372036854775808"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://host.docker.internal:8092/api/resources/-9223372036854775808
+
+    st replay 3MJbun
+
+_____________________________ POST /api/auth/login _____________________________
+1. Test Case ID: UGKhef
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"timestamp":"2026-12-30T13:33:41.905Z","status":401,"error":"Unauthorized","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/login
+
+    st replay UGKhef
+
+2. Test Case ID: nLG7Lt
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:42.117Z","status":400,"error":"Bad Request","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/auth/login
+
+    st replay nLG7Lt
+
+3. Test Case ID: HW0X3Q
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:42.974Z","status":500,"error":"Internal Server Error","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data' -H 'Authorization: [Filtered]' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/login
+
+    st replay HW0X3Q
+
+4. Test Case ID: jx38kH
+
+- ST103 Undocumented status code
+
+    Received: 429
+    Documented: 200
+
+[429] Too Many Requests:
+
+    `{"timestamp":"2026-12-30T13:33:50.102Z","status":429,"error":"Too Many Requests","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/login
+
+    st replay jx38kH
+
+5. Test Case ID: pfDXXr
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:51.980Z","status":500,"error":"Internal Server Error","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00cb": [], "i\u00a4": {"\u00b7\ud856\ude4b\ud843\udf74\udb75\udc34": "\u0084Y\u00af\u008b"}, "\udb84\uddbe": {}, "\u0088\u009b": [false, true], "\u00b6": [{"\u0095": ["\ud8ae\ude51\ud8bb\udddf", null]}, [-15839744, null], true], "email": "D\u001c$\u0088\u0000\ud9ec\udd3a\udbb4\udfb7W\udb1c\udf76\ud989\udea7\u008d\u00a6\u0001\u00df\udac0\uddf7\u0011\bT\ud908\ude2aM\u008aO{\u00e1", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/login
+
+    st replay pfDXXr
+
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: IRvMmy
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:43.410Z","status":400,"error":"Bad Request","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/auth/register
+
+    st replay IRvMmy
+
+2. Test Case ID: RZLDBv
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:46.150Z","status":500,"error":"Internal Server Error","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data' -H 'Authorization: [Filtered]' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/register
+
+    st replay RZLDBv
+
+_____________________________ POST /api/resources ______________________________
+1. Test Case ID: 4W382O
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:46.452Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8092/api/resources
+
+    st replay 4W382O
+
+2. Test Case ID: ISYZVD
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8092/api/resources
+
+    st replay ISYZVD
+
+3. Test Case ID: KnL4ea
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:47.237Z","status":500,"error":"Internal Server Error","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' -d '{"title": "", "content": ""}' http://host.docker.internal:8092/api/resources
+
+    st replay KnL4ea
+
+___________________________ PUT /api/resources/{id} ____________________________
+1. Test Case ID: KXf6Wf
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:47.991Z","status":400,"error":"Bad Request","path":"/api/resources/2"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8092/api/resources/2
+
+    st replay KXf6Wf
+
+2. Test Case ID: KwnYd2
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8092/api/resources/2
+
+    st replay KwnYd2
+
+3. Test Case ID: 7usE8Y
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - content: Incorrect type
+
+[200] OK:
+
+    `{"id":2,"title":"Notes personnelles","content":"false","owner":"alice@example.test","createdAt":"2026-12-30T13:33:23.794429Z","updatedAt":"2026-12-30T13:33:48.604692400Z"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": false}' http://host.docker.internal:8092/api/resources/2
+
+    st replay 7usE8Y
+
+4. Test Case ID: eewpad
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"timestamp":"2026-12-30T13:33:49.121Z","status":500,"error":"Internal Server Error","path":"/api/resources/2"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8092/api/resources/2
+
+    st replay eewpad
+
+5. Test Case ID: 0Lzc9z
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"timestamp":"2026-12-30T13:33:59.942Z","status":404,"error":"Not Found","path":"/api/resources/1"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"content": "Document fictif d'"'"'Alice : code du casier 0000.", "title": "Notes personnelles"}' http://host.docker.internal:8092/api/resources/1
+
+    st replay 0Lzc9z
+
+____________________________ QUERY /api/admin/users ____________________________
+1. Test Case ID: 3ABarA
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:47.315Z","status":400,"error":"Bad Request","path":"/api/admin/users"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://host.docker.internal:8092/api/admin/users
+
+    st replay 3ABarA
+
+____________________________ QUERY /api/auth/login _____________________________
+1. Test Case ID: 1mVtBR
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:42.153Z","status":400,"error":"Bad Request","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/login
+
+    st replay 1mVtBR
+
+___________________________ QUERY /api/auth/register ___________________________
+1. Test Case ID: zdq8dn
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:43.465Z","status":400,"error":"Bad Request","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://host.docker.internal:8092/api/auth/register
+
+    st replay zdq8dn
+
+_____________________________ QUERY /api/resources _____________________________
+1. Test Case ID: sWP6P2
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:46.539Z","status":400,"error":"Bad Request","path":"/api/resources"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "", "content": ""}' http://host.docker.internal:8092/api/resources
+
+    st replay sWP6P2
+
+__________________________ QUERY /api/resources/{id} ___________________________
+1. Test Case ID: QsN82v
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-30T13:33:48.040Z","status":400,"error":"Bad Request","path":"/api/resources/2"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"title": "Notes personnelles", "content": ""}' http://host.docker.internal:8092/api/resources/2
+
+    st replay QsN82v
+
+________________________________ Stateful tests ________________________________
+1. Test Case ID: bsfbSi
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/content (was string, became boolean)
+      - violates `type` at /properties/title (was string, became number)
+
+[201] Created:
+
+    `{"id":39,"title":"-0.3333333333333333","content":"false","owner":"alice@example.test","createdAt":"2026-12-30T13:34:10.450569500Z","updatedAt":"2026-12-30T13:34:10.450569500Z"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00eb": "", "\u00d7o3\u00a6\u0088q\u00aa\u0000\u00b7\udb3d\ude5c\u00e6": {"": {"\ud8fe\udfd7\u00dd": null}}, "\udbd3\udd4f:\u009f\u00a0\u008b\ud961\ude65_": {"\ud9c4\ude77\u000f<\u00c8\u00d0&\u00c3\u0003\u001eg": {"": "\udbdc\udfe4", "\u00e9": -1775660949, "\u00da_": null}, "\u00ca": {"\u0004\udb05\udc73\u00d1\u009eZ\uda5a\udc0e\u00a1\u0018\u00f0\u96d4\ud867\udeb0#~\u0013\u00a0!": [], "\u00ed\u00f4\u00ef'"'"'\u001f\u00fb": "\u00f1\u00f0\udaf7\udd93I\ud821\udd66\u00ff\u0092\u00fd\ud9df\ude15W", "\u001b'"'"'\u00b3\u00de\udabc\uded7\u00e7\u008b\u001dB\udb2b\ude66W\u00d9\ud849\udec9\u0002\udb18\ude17\u00d1\u007f": null}}, "\ud8b7\udd4a\u00b5N": [], "\u00a7\u0005&\u0006iRo": {"\u00e0\udb09\udeec\u0013\u000e\u008a": -1.7537052368862394e-262, "nil": true, "\ud814\udda4\u6395?0,": null}, "title": -0.3333333333333333, "content": false}' http://host.docker.internal:8092/api/resources
+
+    st replay bsfbSi
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned only 401/403 responses
+
+403 Forbidden (1 operation):
+  - GET /api/admin/users
+
+💡 Ensure valid authentication credentials are set via `--auth` or `-H`
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 8/8
+  Tested: 8
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST101 Server error: 1
+  ❌ ST102 Server error on undeclared request Content-Type: 7
+  ❌ ST202 Schema-valid request rejected: 2
+  ❌ ST201 Schema-violating request accepted: 2
+  ❌ ST103 Undocumented status code: 20
+  ❌ ST204 Wrong response to undeclared method: 5
+
+For more information, run `st explain <code>` for ST101, ST102, ST103, ST201, ST202, ST204.
+
+Warnings:
+  ⚠️ Authentication failed: 1 operation returned only 401/403 responses
+
+_______________________________ Schema Coverage ________________________________
+
+Operations           8/8   100.0%
+Parameters           8/8   100.0%
+Keywords            42/42  100.0%
+Responses            6/8    75.0%
+Response Keywords   49/73   67.1%
+
+HTML report         ./schema-coverage.html
+
+Test cases:
+  709 generated, 34 found 37 unique failures
+
+Reports:
+  - JUnit: /report/junit-20261230T133331Z.xml
+
+Seed: 42
+
+======================= 37 failures, 1 warning in 40.48s =======================

@@ -37,23 +37,29 @@ class ApiFunctionalTests {
 
     @Test
     void registerCreatesUserAccountEvenIfAdminRoleIsRequested() throws Exception {
+        // V2 (V-09): la reponse ne contient que l'e-mail (ni id, ni role, ni hash).
         mvc.perform(json(post("/api/auth/register"),
                         "{\"email\":\"New@Test.example\",\"password\":\"" + PASSWORD + "\",\"role\":\"ADMIN\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.email", is("new@test.example")))
-                .andExpect(jsonPath("$.role", is("USER")))
+                .andExpect(jsonPath("$.role").doesNotExist())
                 .andExpect(jsonPath("$.passwordHash").doesNotExist());
+        // Le role demande est ignore : a la connexion, le compte est un USER.
+        mvc.perform(json(post("/api/auth/login"), credentials("new@test.example", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.role", is("USER")));
     }
 
     @Test
-    void registerRejectsInvalidInputAndDuplicates() throws Exception {
+    void registerRejectsInvalidInputAndStillAcceptsExisting() throws Exception {
         mvc.perform(json(post("/api/auth/register"), credentials("not-an-email", PASSWORD)))
                 .andExpect(status().isBadRequest());
         mvc.perform(json(post("/api/auth/register"), credentials("short@test.example", "short")))
                 .andExpect(status().isBadRequest());
+        // V2 (V-09): reinscrire un e-mail existant ne renvoie plus 409 (meme reponse qu'un nouvel e-mail).
         register("twice@test.example");
         mvc.perform(json(post("/api/auth/register"), credentials("twice@test.example", PASSWORD)))
-                .andExpect(status().isConflict());
+                .andExpect(status().isCreated());
     }
 
     @Test

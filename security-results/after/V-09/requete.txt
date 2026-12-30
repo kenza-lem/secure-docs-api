@@ -1,0 +1,3 @@
+POST /api/auth/register  (nouvel e-mail, 1re fois)
+POST /api/auth/register  (meme e-mail, 2e fois)
+POST /api/auth/register  (e-mail existant: alice@example.test)

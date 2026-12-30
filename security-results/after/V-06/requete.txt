@@ -1,0 +1,4 @@
+1) GET /api/resources  (jeton valide, avant deconnexion)
+2) POST /api/auth/logout  (revoque le jeton)
+3) GET /api/resources  (meme jeton, apres deconnexion)
+Authorization: Bearer [JWT-MASQUE]
