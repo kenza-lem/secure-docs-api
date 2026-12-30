@@ -84,7 +84,7 @@ test('signs in, sends the token, then signs out', async () => {
   expect(calls.at(-1)?.auth).toBe('Bearer fake')
 
   await user.click(screen.getByRole('button', { name: 'Déconnexion' }))
-  expect(screen.getByRole('heading', { name: 'Connexion' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Connexion' })).toBeInTheDocument()
   expect(sessionStorage).toHaveLength(0)
 })
 
