@@ -15,7 +15,6 @@ Sécurité des applications (ENSET Mohammedia).
 | Documentation OpenAPI | `docs/openapi.json` |
 | Modélisation des menaces (STRIDE) | `docs/stride.md` |
 | Matrice de vérification ASVS | `docs/asvs.md` |
-| Rapport technique | `docs/rapport-technique.pdf` |
 | Scripts de test | `tests/`, `backend/src/test/`, `frontend/src/App.test.tsx` |
 | Résultats d'analyse, avant correction | `security-results/before/` |
 | Résultats d'analyse, après correction | `security-results/after/` |
